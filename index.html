@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Väder & Meteorologi – Instuderingsfrågor åk 5</title>
+<title>Europa – Instuderingsfrågor åk 5</title>
 <style>
   :root {
     --blue: #2F6FE3;
@@ -348,113 +348,253 @@
 
 <script>
 /* ---------- Frågebank ---------- */
-/* Rättad mot bokens faktiska text (s. 19-27). Enklare språk för åk 5. */
+/* Baserad på bokens text om Europa (s. 44-57) och lärarens sammanfattning inför provet. Enklare språk för åk 5. */
 /* type: "mc" (flervalsfråga) eller "open" (eget svar, självrättning) */
 const QUESTIONS = [
-  // 1. Meteorologi
-  { id: 1, cat: "Meteorologi", type: "mc",
-    q: "Vad handlar meteorologi om?",
-    options: ["Rymden och planeterna", "Luften och vädret", "Havens djur", "Jordens inre"],
-    correct: 1,
-    explain: "Inom meteorologi studerar man atmosfären, till exempel lufttryck, temperatur, vind och fukt i luften." },
-  { id: 2, cat: "Meteorologi", type: "open",
-    q: "Nämn tre saker man mäter i luften för att veta hur vädret blir.",
-    model: "T.ex. lufttryck, temperatur, vind och fuktighet i luften (välj tre av dessa).",
-    hint: "Det står i första stycket i boken." },
-
-  // 2. Lufttryck
-  { id: 3, cat: "Lufttryck", type: "mc",
-    q: "Vad är lufttryck?",
-    options: ["Hur varmt det är ute", "Hur mycket luften trycker mot saker", "Hur fort vinden blåser", "Hur mycket det regnar"],
-    correct: 1,
-    explain: "Lufttryck är hur mycket luftmolekylerna trycker mot allt som har luft omkring sig." },
-  { id: 4, cat: "Lufttryck", type: "mc",
-    q: "Vad heter instrumentet man mäter lufttryck med?",
-    options: ["Termometer", "Anemometer", "Barometer", "Regnmätare"],
+  // 1. Världsdelen Europa
+  { id: 1, cat: "Världsdelen Europa", type: "mc",
+    q: "Hur stor är Europa jämfört med de andra världsdelarna när det gäller yta?",
+    options: ["Den största", "Den näst största", "Den näst minsta", "Den minsta"],
     correct: 2,
-    explain: "En barometer mäter lufttrycket. Lufttryck mäts i hektopascal (hPa)." },
-  { id: 5, cat: "Lufttryck", type: "open",
-    q: "Vad är normalt lufttryck, mätt i hPa?",
-    model: "Normalt lufttryck är 1013 hPa.",
-    hint: "Siffran finns i stycket 'Mäta lufttrycket'." },
-  { id: 6, cat: "Lufttryck", type: "open",
-    q: "Varför gör det ofta ont i öronen när man flyger eller åker upp på ett högt berg?",
-    model: "Högre upp är lufttrycket lägre. Det gör att trumhinnorna trycks in lite, vilket kan kännas obehagligt.",
-    hint: "Vad händer med lufttrycket ju högre upp man kommer?" },
-  { id: 7, cat: "Lufttryck", type: "mc",
-    q: "Vad kallas ett område där luftmolekylerna sitter tätt ihop?",
-    options: ["Lågtryck (L)", "Högtryck (H)", "Vindtryck", "Molntryck"],
+    explain: "Europa är den näst minsta världsdelen till ytan. Bara Oceanien är mindre. Ändå har Europa en stor befolkning – den tredje största." },
+  { id: 2, cat: "Världsdelen Europa", type: "open",
+    q: "Varför är norra Europa glesbefolkat medan andra delar är tätbefolkade?",
+    model: "Klimatet och naturen ser väldigt olika ut i olika delar av Europa. Längst i norr ligger områdena norr om Polcirkeln och är kalla, så där bor färre människor.",
+    hint: "Läs första sidan i kapitlet (s. 44)." },
+  { id: 3, cat: "Världsdelen Europa", type: "mc",
+    q: "Längs vilka tre naturliga platser går gränsen mellan Europa och Asien?",
+    options: ["Alperna, Rhen och Medelhavet", "Uralbergen, Uralfloden och Kaspiska havet", "Pyrenéerna, Donau och Svarta havet", "Skanderna, Volga och Östersjön"],
     correct: 1,
-    explain: "Många molekyler tätt ihop = hög densitet = högtryck (H). Färre molekyler = lågtryck (L)." },
-
-  // 3. Vindar
-  { id: 8, cat: "Vindar", type: "mc",
-    q: "Vad är det som gör att vind uppstår?",
-    options: ["Skillnader i lufttryck", "Att jorden snurrar snabbt", "Att molnen rör sig", "Regn som faller"],
+    explain: "I öster finns inget hav längs hela gränsen. Gränsen mot Asien går längs Uralbergen i Ryssland, via Uralfloden och Kaspiska havet." },
+  { id: 4, cat: "Världsdelen Europa", type: "open",
+    q: "Ge tre exempel på naturliga geografiska gränser.",
+    model: "T.ex. vatten (hav och sjöar), floder, bergskedjor och djupa skogar.",
+    hint: "Gränser som naturen har skapat, till exempel där det finns vatten." },
+  { id: 5, cat: "Världsdelen Europa", type: "open",
+    q: "Varför går vissa gränser mellan länder som inte är naturliga? Hur kan gränser ändras?",
+    model: "Vissa gränser är dragna för att skilja människogrupper åt, till exempel på grund av språk, religion och kultur. Gränser kan ändras på fredligt sätt, men också på grund av krig.",
+    hint: "Läs stycket 'Gränser mellan länder i Europa' (s. 47)." },
+  { id: 6, cat: "Världsdelen Europa", type: "mc",
+    q: "Vilket är Europas minsta land?",
+    options: ["Malta", "Luxemburg", "Vatikanstaten", "Monaco"],
+    correct: 2,
+    explain: "Vatikanstaten ligger mitt i staden Rom och är Europas minsta land." },
+  { id: 7, cat: "Världsdelen Europa", type: "mc",
+    q: "Vilket land är Europas största, trots att större delen ligger i Asien?",
+    options: ["Ryssland", "Frankrike", "Ukraina", "Sverige"],
     correct: 0,
-    explain: "Luft rör sig från högre lufttryck mot lägre lufttryck. Det gör att det blåser." },
-  { id: 9, cat: "Vindar", type: "mc",
-    q: "Vad kallas effekten som gör att vindar böjer av, på grund av jordens rotation?",
-    options: ["Corioliseffekten", "Gravitationseffekten", "Vindeffekten", "Tryckeffekten"],
+    explain: "Större delen av Ryssland ligger i Asien. Ändå är det Europas största land." },
+  { id: 8, cat: "Världsdelen Europa", type: "open",
+    q: "Ön Grönland hör politiskt till Danmark. I vilken världsdel ligger den geografiskt?",
+    model: "Grönland ligger geografiskt i Nordamerika.",
+    hint: "Ett exempel på ett land som har delar i en annan världsdel (s. 47)." },
+
+  // 2. Klimat
+  { id: 9, cat: "Klimat", type: "open",
+    q: "Vad är en klimatzon? Vilka tre klimatzoner finns i Europa?",
+    model: "En klimatzon är ett stort geografiskt område med liknande klimat. I Europa finns polarzonen i norr, den subtropiska zonen i söder och den tempererade zonen i de mellersta delarna.",
+    hint: "En zon i norr, en i söder och en däremellan." },
+  { id: 10, cat: "Klimat", type: "mc",
+    q: "Hur är vintrarna och somrarna i polarzonen?",
+    options: ["Vintrarna är korta och milda, somrarna heta", "Vintrarna är långa, kalla och mörka, somrarna korta och kyliga", "Det är lika varmt hela året", "Vintrarna är fuktiga, somrarna regniga"],
+    correct: 1,
+    explain: "I polarzonen är vintrarna långa, kalla och mörka. Somrarna är korta och kyliga. På vintern kan det vara 30–50 minusgrader." },
+  { id: 11, cat: "Klimat", type: "mc",
+    q: "Vilken klimatzon ligger den största delen av Europa i?",
+    options: ["Polarzonen", "Tempererade zonen", "Subtropiska zonen", "Tropiska zonen"],
+    correct: 1,
+    explain: "Den största delen av Europa ligger i den tempererade zonen. Där finns fyra tydliga årstider och nederbörd året om." },
+  { id: 12, cat: "Klimat", type: "open",
+    q: "Hur är medelhavsklimatet? Beskriv somrarna och vintrarna.",
+    model: "Somrarna är långa, heta och torra. Vintrarna är korta, fuktiga och milda. Det finns i södra Europa, som tillhör den subtropiska zonen.",
+    hint: "Tänk på Medelhavet och Sicilien (s. 48)." },
+  { id: 13, cat: "Klimat", type: "mc",
+    q: "Vad kallas klimatet i områdena vid Atlanten i västra Europa?",
+    options: ["Inlandsklimat", "Polarklimat", "Kustklimat", "Medelhavsklimat"],
+    correct: 2,
+    explain: "Områden i den tempererade zonen vid Atlanten har kustklimat. Där påverkar havet klimatet över land." },
+  { id: 14, cat: "Klimat", type: "open",
+    q: "Varför blir temperaturskillnaden mellan sommar och vinter inte så stor vid kusten?",
+    model: "Vindarna och strömmarna från havet värmer på vintern och kyler på sommaren. Det varma vattnet från Golfströmmen värmer upp luften, och det regnar också mycket.",
+    hint: "Tänk på Golfströmmen och västvindarna." },
+  { id: 15, cat: "Klimat", type: "open",
+    q: "Hur är inlandsklimatet? Varför är temperaturskillnaden så stor mellan sommar och vinter?",
+    model: "Somrarna är varma och vintrarna kalla. Det beror på att land värms upp och kyls av snabbare än hav. Ju längre från kusten man kommer, desto mindre regnar det.",
+    hint: "Östra Europa ligger långt från havet." },
+  { id: 16, cat: "Klimat", type: "mc",
+    q: "Vad visar ett klimatdiagram?",
+    options: ["Bara hur mycket det regnar", "Temperatur och nederbörd per månad under ett år", "Hur starkt det blåser", "Vilka växter som finns"],
+    correct: 1,
+    explain: "Klimatdiagrammen visar temperatur (röd linje) och nederbörd (blå staplar) per månad under ett år. Bergen har kustklimat och Jekaterinburg har inlandsklimat." },
+
+  // 3. Vegetation
+  { id: 17, cat: "Vegetation", type: "mc",
+    q: "Vad betyder vegetation?",
+    options: ["Väder", "Växtlighet", "Djurliv", "Jordens inre"],
+    correct: 1,
+    explain: "Vegetation betyder växtlighet – alla växter som finns inom ett område." },
+  { id: 18, cat: "Vegetation", type: "open",
+    q: "Varför hänger vegetationsområdena ofta ihop med klimatzonerna?",
+    model: "Det är klimatet som avgör vad som kan växa på en plats.",
+    hint: "Vad bestämmer vilka växter som trivs?" },
+  { id: 19, cat: "Vegetation", type: "open",
+    q: "Vad är tundra? Varför kan inga träd växa där?",
+    model: "Tundran är ett kallt område där det mest växer lavar och gräs. Träd kan inte växa eftersom rötterna inte får fäste i permafrosten, alltså i den frusna marken.",
+    hint: "Permafrost är ett viktigt ord här." },
+  { id: 20, cat: "Vegetation", type: "mc",
+    q: "Vad betyder permafrost?",
+    options: ["Mark som är frusen året runt", "Is på sjöar om vintern", "Snö som smälter om våren", "En kall vind"],
     correct: 0,
-    explain: "Corioliseffekten böjer av vindarna åt höger på norra halvklotet och åt vänster på södra halvklotet." },
-  { id: 10, cat: "Vindar", type: "mc",
-    q: "Vad mäter man vindens hastighet med?",
-    options: ["Barometer", "Anemometer", "Termometer", "Hygrometer"],
-    correct: 1,
-    explain: "En anemometer (vindsnurra) mäter vindens hastighet, i meter per sekund (m/s)." },
-  { id: 11, cat: "Vindar", type: "open",
-    q: "Förklara skillnaden mellan sjöbris och landbris. Vilken blåser på dagen och vilken på kvällen/natten?",
-    model: "Sjöbris blåser in mot land på dagen. Landbris blåser ut mot havet på kvällen/natten, och är oftast svagare.",
-    hint: "En kommer från havet, en går mot havet." },
-  { id: 12, cat: "Vindar", type: "mc",
-    q: "Titta i tabellen: Vad kallas en vind på 8–14 m/s?",
-    options: ["Svag vind", "Måttlig vind", "Frisk vind", "Storm"],
+    explain: "Permafrost är mark som är frusen året runt." },
+  { id: 21, cat: "Vegetation", type: "mc",
+    q: "Vad kallas det stora området av barrskog söder om tundran?",
+    options: ["Stäpp", "Macchia", "Tajga", "Tundra"],
     correct: 2,
-    explain: "8–14 m/s kallas frisk vind. Då syns 'vita gäss' (skum) på vågorna." },
+    explain: "Söder om tundran finns ett stort område av barrskog, tajgan. Längre söderut är det varmare och där finns mest lövträd." },
+  { id: 22, cat: "Vegetation", type: "mc",
+    q: "Vad kallas torra slätter där det växer gräs eller buskar, men inga träd?",
+    options: ["Tundra", "Tajga", "Odlad jord", "Stäpp"],
+    correct: 3,
+    explain: "Torra slätter med gräs eller buskar men inga träd kallas stäpp." },
+  { id: 23, cat: "Vegetation", type: "open",
+    q: "Vad är odlad jord? Vad är skillnaden mot stäpp?",
+    model: "Odlad jord är områden där människan har anlagt åkrar eller låter djuren beta. Stäpp är torra slätter med gräs och buskar men utan träd.",
+    hint: "Vem har skapat marken – människan eller naturen?" },
+  { id: 24, cat: "Vegetation", type: "open",
+    q: "Varför kan växtligheten i bergen skilja sig åt? Vad växer allra högst upp?",
+    model: "I bergen blir det kallare ju högre upp man kommer, så växtligheten ändras. Allra högst upp växer inget.",
+    hint: "Vad händer med temperaturen högre upp?" },
 
-  // 4. Moln
-  { id: 13, cat: "Moln", type: "mc",
-    q: "Hur bildas moln?",
-    options: ["Sand virvlar upp i luften", "Vatten i luften kyls ner och blir droppar eller iskristaller", "Solen värmer marken", "Lufttrycket blir exakt 1013 hPa"],
-    correct: 1,
-    explain: "Moln bildas när vatten i luften kyls ner så att det går från gasform till flytande eller fast form." },
-  { id: 14, cat: "Moln", type: "mc",
-    q: "Stackmoln kallas också för ett annat namn. Vilket?",
-    options: ["Cumulonimbus-moln", "Cirrus-moln", "Cumulus-moln", "Stratus-moln"],
+  // 4. Naturresurser
+  { id: 25, cat: "Naturresurser", type: "mc",
+    q: "Vilket är exempel på en förnybar naturresurs?",
+    options: ["Olja", "Järnmalm", "Trä", "Kol"],
     correct: 2,
-    explain: "Stackmoln kallas också cumulus-moln, och ibland 'vackertvädermoln'." },
-  { id: 15, cat: "Moln", type: "mc",
-    q: "Vilken sorts moln ger ofta regn, åska och hagel?",
-    options: ["Stackmoln", "Bymoln", "Dimma", "Vackertvädermoln"],
+    explain: "Förnybara resurser tar inte slut. Det växer upp ny skog efter att vi avverkat den. Sol och vind är också förnybara." },
+  { id: 26, cat: "Naturresurser", type: "open",
+    q: "Förklara skillnaden mellan förnybara och icke-förnybara naturresurser. Ge exempel på båda.",
+    model: "Förnybara resurser tar inte slut utan återskapas, till exempel sol, vind och trä. Icke-förnybara resurser kan ta slut om vi inte är försiktiga, till exempel metaller och olja.",
+    hint: "Kan resursen ta slut eller inte?" },
+  { id: 27, cat: "Naturresurser", type: "open",
+    q: "Varför är jorden bördig längs floderna? Nämn ett exempel på ett område med bördig mark.",
+    model: "Floderna för med sig slam som gör marken bördig och näringsrik, vilket passar bra till odling. Exempel: Po-dalen i Italien eller de stora slätterna i östra Europa (Polen, Ukraina, Vitryssland, Ryssland).",
+    hint: "Slam är en blandning av vatten och finkornigt material." },
+  { id: 28, cat: "Naturresurser", type: "mc",
+    q: "Vilka sädesslag odlas i hela Europa?",
+    options: ["Ris och soja", "Vete och korn", "Bara majs", "Bara potatis"],
     correct: 1,
-    explain: "Bymoln är stora, grå och mycket tjocka och ger ofta regn, åska, hagel, snö och ibland tromber." },
-  { id: 16, cat: "Moln", type: "open",
-    q: "Vad är en tromb?",
-    model: "En tromb är en kraftig virvelvind.",
-    hint: "Det står i stycket om bymoln." },
+    explain: "Vete och korn odlas i hela Europa. På många håll är också majs och potatis vanliga grödor. I södra Europa odlar man främst vindruvor, oliver och citrusfrukter." },
+  { id: 29, cat: "Naturresurser", type: "open",
+    q: "Vilka grödor är typiska för södra Europa?",
+    model: "Vindruvor, oliver och olika citrusfrukter, till exempel apelsiner.",
+    hint: "Tänk på bilderna med olivträd och vindruvor." },
+  { id: 30, cat: "Naturresurser", type: "mc",
+    q: "Vilka tre fossila bränslen har man hämtat mycket av i Europas berggrund?",
+    options: ["Järnmalm, guld och silver", "Olja, kol och fossilgas", "Sand, grus och sten", "Vete, korn och majs"],
+    correct: 1,
+    explain: "Olja finns bland annat i Norge, kol i Storbritannien och fossilgas i Ryssland. I Sverige finns stora tillgångar av järnmalm." },
+  { id: 31, cat: "Naturresurser", type: "open",
+    q: "Vad är fossila bränslen och varför är de inte förnybara?",
+    model: "Fossila bränslen består av små djur och växter som dött för miljoner år sedan och sedan pressats ihop till olja, kol och fossilgas i jordens inre. De är inte förnybara eftersom de kan ta slut. De ersätts alltmer av förnybara alternativ, som vindkraft.",
+    hint: "Sidan 53, den lilla texten längst ner." },
+  { id: 32, cat: "Naturresurser", type: "open",
+    q: "Vad betyder fyndighet?",
+    model: "En fyndighet är en naturresurs i berggrunden som människor har hittat men ännu inte hämtat upp, till exempel järnmalm.",
+    hint: "Ordförklaringen finns längst ner på s. 52." },
+  { id: 33, cat: "Naturresurser", type: "open",
+    q: "Varför är skogsbruket viktigt i Finland, Sverige och Ryssland? Vad får vi från skogen?",
+    model: "I barrskogsområdet i norr är skogsbruk en viktig näring. Skogarna ger virke och även råvaror för pappersindustrin.",
+    hint: "Trä blir till virke och papper." },
+  { id: 34, cat: "Naturresurser", type: "open",
+    q: "Vad är överfiske? Varför är det ett problem, fast fisk är förnybart?",
+    model: "Överfiske betyder att man tar ut fisk snabbare än vad den kan föröka sig. Fisk är visserligen förnybart, men vid överfiske kan fisken ta slut.",
+    hint: "Hinner fisken få nya ungar?" },
+  { id: 35, cat: "Naturresurser", type: "open",
+    q: "På vilka tre sätt använder vi hav och floder?",
+    model: "Till fiske, som transportleder när man fraktar varor och till bevattning av odlingsmarker.",
+    hint: "Titta på bilden med fraktfartyget på Rhen." },
 
-  // 5. Nederbörd
-  { id: 17, cat: "Nederbörd", type: "mc",
-    q: "I vilken enhet mäter man nederbörd?",
-    options: ["Liter", "Centimeter", "Millimeter", "Gram"],
+  // 5. Naturlandskap & kulturlandskap
+  { id: 36, cat: "Natur- och kulturlandskap", type: "mc",
+    q: "Vad kallas landskap som inte har förändrats av människan på något sätt?",
+    options: ["Kulturlandskap", "Naturlandskap", "Stadslandskap", "Odlingslandskap"],
+    correct: 1,
+    explain: "Naturlandskap är landskap som inte förändrats av människan. Landskap som har använts och förändrats av människor kallas kulturlandskap." },
+  { id: 37, cat: "Natur- och kulturlandskap", type: "open",
+    q: "Ge tre exempel på vad som finns i ett kulturlandskap.",
+    model: "T.ex. odlingsmarker, industriområden, städer, vägar, järnvägar och hus.",
+    hint: "Titta på bilden från Nederländerna (s. 54)." },
+  { id: 38, cat: "Natur- och kulturlandskap", type: "open",
+    q: "Varför har landskapet i norra Europa inte förändrats lika mycket som i övriga Europa?",
+    model: "Längst upp i norr är det glest befolkat. I norra Ryssland är skogarna så stora och avstånden så långa att det inte är lönsamt att avverka dem.",
+    hint: "Få människor och långa avstånd." },
+  { id: 39, cat: "Natur- och kulturlandskap", type: "mc",
+    q: "Vad har lövskogen i centrala Europa ersatts av?",
+    options: ["Öken", "Tundra", "Jordbrukslandskap med åkrar och betesmarker", "Is"],
     correct: 2,
-    explain: "Nederbörd mäts i millimeter (mm) – hur högt vattnet står i en burk." },
-  { id: 18, cat: "Nederbörd", type: "open",
-    q: "Hur bildas hagel? Berätta kort med egna ord.",
-    model: "Regndroppar fryser till is i luften och far upp och ner i molnet flera gånger, tills de blir så stora att de faller ner som iskulor.",
-    hint: "Läs stycket 'Regn, snö eller hagel?' i boken." },
-  { id: 19, cat: "Nederbörd", type: "open",
-    q: "Varför kan det bli väldigt kallt på natten i en öken, fast det är mycket varmt på dagen?",
-    model: "I öknen finns det för lite fukt i luften för att bilda moln. Utan moln som täcke kyls marken av snabbt på natten.",
-    hint: "Vad gör moln normalt på natten?" },
+    explain: "En gång var stora delar av centrala Europa täckta av lövskog, men i dag är de flesta skogar borta och ersatta av odlade åkrar och betesmarker för kor och andra djur." },
+  { id: 40, cat: "Natur- och kulturlandskap", type: "open",
+    q: "Varför har skogen nästan försvunnit helt i södra Europa?",
+    model: "Människor har huggit ner den för att få betesmark till bland annat får och getter. Djuren betar sedan så mycket att det inte kan växa upp någon ny skog.",
+    hint: "Tänk på djur som betar." },
+  { id: 41, cat: "Natur- och kulturlandskap", type: "open",
+    q: "Vad är macchia? Hur ser växterna ut?",
+    model: "Macchia är en typ av buskvegetation som klarar torka särskilt bra. Det växer snåriga buskar med små blad som är gröna året om.",
+    hint: "Bilden från Kreta, s. 55." },
 
-  // 6. Väderprognoser
-  { id: 20, cat: "Väderprognoser", type: "mc",
-    q: "Vad heter myndigheten i Sverige som gör väderprognoser?",
-    options: ["SMHI", "SVT", "SCB", "SGU"],
+  // 6. Rik del av världen
+  { id: 42, cat: "Europa i dag", type: "open",
+    q: "Varför blev Europas länder allt rikare under flera hundra år?",
+    model: "Länder i Europa erövrade stora landområden i andra delar av världen. Råvaror som fanns där hämtades till Europa, vilket gjorde Europas länder rikare.",
+    hint: "Läs första stycket på s. 56." },
+  { id: 43, cat: "Europa i dag", type: "open",
+    q: "Varför har antalet jobb inom jordbruk och industri minskat i Europa?",
+    model: "Moderna maskiner har tagit över mycket av arbetet inom jordbruk och skogsbruk. Fabriker i Asien har tagit över mycket av produktionen som förr fanns i Europa.",
+    hint: "Maskiner och Asien." },
+  { id: 44, cat: "Europa i dag", type: "mc",
+    q: "Vilka jobb ökar mest i Europa?",
+    options: ["Jordbruk", "Industri", "Tjänsteyrken", "Skogsbruk"],
+    correct: 2,
+    explain: "Tjänsteyrken ökar mest, till exempel arbeten på kontor, i butiker och restauranger. Även transporter, turism och it räknas dit." },
+  { id: 45, cat: "Europa i dag", type: "mc",
+    q: "Vad är turism?",
+    options: ["Att människor reser för att koppla av eller för nöjes skull", "Att man arbetar på fabrik", "Att man odlar mat", "Att man fiskar"],
     correct: 0,
-    explain: "SMHI står för Sveriges meteorologiska och hydrologiska institut." },
+    explain: "Turism är när människor reser för att koppla av eller för nöjes skull." },
+  { id: 46, cat: "Europa i dag", type: "open",
+    q: "Vad står förkortningen it för?",
+    model: "It är en förkortning för informationsteknologi. Det är teknik där man använder datorer och telekommunikation för att samla in, ta fram och dela information.",
+    hint: "Förklaringen står längst ner på s. 56." },
+
+  // 7. EU
+  { id: 47, cat: "EU", type: "open",
+    q: "Varför bildades EU? Hur många länder var med från början?",
+    model: "Idén kom några år efter andra världskriget. 60 miljoner människor hade dött i kriget och man ville förhindra att något liknande skulle hända igen. Man började med ett samarbete mellan sex länder.",
+    hint: "Det handlar om fred efter kriget." },
+  { id: 48, cat: "EU", type: "mc",
+    q: "Hur många medlemsländer hade EU år 2025?",
+    options: ["6", "12", "27", "50"],
+    correct: 2,
+    explain: "År 2025 hade EU 27 medlemsländer. EU började med sex länder." },
+  { id: 49, cat: "EU", type: "mc",
+    q: "Var finns Europaparlamentet, och var sker det mesta av EU:s arbete?",
+    options: ["Parlamentet i Bryssel, arbetet i Paris", "Parlamentet i Strasbourg i Frankrike, det mesta av arbetet i Bryssel i Belgien", "Allt i Berlin", "Parlamentet i Stockholm, arbetet i Oslo"],
+    correct: 1,
+    explain: "I Strasbourg i Frankrike finns Europaparlamentet, där politiker som blivit valda röstar fram beslut. Det mesta av EU:s arbete sker i Bryssel i Belgien." },
+  { id: 50, cat: "EU", type: "open",
+    q: "Nämn tre saker som EU-länderna samarbetar om.",
+    model: "De har gemensamma regler för handel, jordbruk och miljöfrågor. EU har också gjort det lättare att resa, arbeta och studera i olika länder, och flera länder har en gemensam valuta, euro.",
+    hint: "Handel, miljö, resor – och pengar!" },
+  { id: 51, cat: "EU", type: "mc",
+    q: "Vad är en valuta, och vad heter den gemensamma valutan i flera EU-länder?",
+    options: ["Ett lands flagga – kronan", "Ett lands pengar – euro", "Ett lands språk – engelska", "Ett lands regler – lagen"],
+    correct: 1,
+    explain: "Valuta är ett lands pengar. Sveriges valuta är svenska kronor. Flera EU-länder har en gemensam valuta, euro." },
+  { id: 52, cat: "EU", type: "mc",
+    q: "Hur ser EU-flaggan ut?",
+    options: ["Tolv gula stjärnor i en cirkel på blå bakgrund", "27 vita stjärnor på rött", "Ett gult kors på blått", "En gul sol på vitt"],
+    correct: 0,
+    explain: "EU-flaggan består av tolv stjärnor i en cirkel (även om EU har 27 medlemsländer)." },
 ];
 
 /* ---------- App-state ---------- */
@@ -472,12 +612,17 @@ let state = {
 
 function buildPool() {
   const list = state.filterCat === "Alla" ? QUESTIONS : QUESTIONS.filter(q => q.cat === state.filterCat);
-  state.pool = shuffle([...list]);
+  state.pool = shuffle([...list]).map(shuffleOptions);
   state.index = 0;
   state.answers = {};
   state.answered = false;
   state.selectedOption = null;
   state.hintShown = false;
+}
+function shuffleOptions(q) {
+  if (q.type !== "mc") return q;
+  const order = shuffle(q.options.map((_, i) => i));
+  return { ...q, options: order.map(i => q.options[i]), correct: order.indexOf(q.correct) };
 }
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -503,21 +648,21 @@ function renderStart() {
   return `
     <header class="top">
       <div class="title-row">
-        <div class="emoji-badge">🌦️</div>
+        <div class="emoji-badge">🌍</div>
         <div>
-          <h1>Väder & Meteorologi</h1>
-          <div class="subtitle">Instuderingsfrågor – Fysik, åk 5</div>
+          <h1>Europa</h1>
+          <div class="subtitle">Instuderingsfrågor – Geografi, åk 5</div>
         </div>
       </div>
     </header>
     <div class="card center-card">
-      <div class="big-emoji">🌤️</div>
+      <div class="big-emoji">🗺️</div>
       <h2>Redo att öva?</h2>
       <p>Välj ett avsnitt eller kör alla frågor blandat. Vissa frågor är flervalsfrågor, andra svarar du med egna ord – sedan jämför du med facit och avgör själv om du hade rätt. Svaret behöver inte vara ordagrant likadant som i boken!</p>
       <div class="filter-row" style="justify-content:center;">${chips}</div>
       <button class="btn btn-primary" id="start-btn" style="width:100%;">Starta (${count} frågor)</button>
     </div>
-    <footer class="note">Baserat på kapitlet om meteorologi, sidorna 19–27.</footer>
+    <footer class="note">Baserat på kapitlet om Europa, sidorna 44–57, och sammanfattningen inför provet.</footer>
   `;
 }
 
@@ -575,9 +720,9 @@ function renderQuiz() {
   return `
     <header class="top">
       <div class="title-row">
-        <div class="emoji-badge">🌦️</div>
+        <div class="emoji-badge">🌍</div>
         <div>
-          <h1>Väder & Meteorologi</h1>
+          <h1>Europa</h1>
           <div class="subtitle">Fråga ${state.index + 1} av ${total} · ${answeredCount} besvarade</div>
         </div>
       </div>
@@ -618,9 +763,9 @@ function renderResult() {
   return `
     <header class="top">
       <div class="title-row">
-        <div class="emoji-badge">🌦️</div>
+        <div class="emoji-badge">🌍</div>
         <div>
-          <h1>Väder & Meteorologi</h1>
+          <h1>Europa</h1>
           <div class="subtitle">Resultat</div>
         </div>
       </div>
@@ -631,7 +776,7 @@ function renderResult() {
         <div class="lbl">rätt</div>
       </div>
       <h2>${msg}</h2>
-      <p>Du klarade ${pct}% av frågorna om ${state.filterCat === "Alla" ? "hela kapitlet" : state.filterCat.toLowerCase()}.</p>
+      <p>Du klarade ${pct}% av frågorna om ${state.filterCat === "Alla" ? "hela kapitlet" : state.filterCat}.</p>
       <div class="category-grid">${catHtml}</div>
       <button class="btn btn-primary" id="retry-btn" style="width:100%; margin-bottom:10px;">Kör igen</button>
       <button class="btn btn-ghost" id="home-btn" style="width:100%;">Tillbaka till start</button>
